@@ -1,0 +1,11 @@
+- name: Ensure curl is installed
+  apt:
+    name: curl
+    state: present
+    update_cache: yes
+  become: yes
+- name: create test directory
+  file:
+    path: /tmp/role_testfolder
+    state: directory
+    mode: '0755'

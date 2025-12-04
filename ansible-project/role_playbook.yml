@@ -1,0 +1,6 @@
+---
+- name: playbook using myrole
+  hosts: local
+  become: yes
+  roles:
+    - myrole

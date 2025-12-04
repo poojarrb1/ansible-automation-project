@@ -1,0 +1,25 @@
+---
+- name: first ansible playbook
+  hosts: local
+  become: yes
+  tasks:
+   - name: Ensure curl is installed
+     apt:
+       name: curl
+       state: present
+       update_cache: yes
+    
+   - name: create test directory
+     file:
+       path: /tmp/testfolder
+       state: directory
+       mode: '0755'
+   
+   - name: check hostname
+     command: hostname
+     register: hostname_output
+
+   - name: sho hostname
+     debug:
+       var: hostname_output.stdout
+   
